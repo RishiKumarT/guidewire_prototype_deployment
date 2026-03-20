@@ -11,6 +11,13 @@ export default function MyPlan({ coverage, setCoverage, currentPlan, activatePla
     return 30;
   };
 
+  const getMaxPayout = (pct) => {
+    if (pct === 50) return 500;
+    if (pct === 70) return 850;
+    if (pct === 90) return 1200;
+    return 850;
+  };
+
   const handleSliderChange = (e) => {
     const val = parseInt(e.target.value);
     setCoverage(val);
@@ -97,6 +104,10 @@ export default function MyPlan({ coverage, setCoverage, currentPlan, activatePla
                     <span style={{ fontWeight: coverage === 70 ? "bold" : "normal", color: coverage === 70 ? "var(--text-main)" : "" }}>70%</span>
                     <span style={{ fontWeight: coverage === 90 ? "bold" : "normal", color: coverage === 90 ? "var(--text-main)" : "" }}>90%</span>
                   </div>
+                  <div style={{ marginTop: "1.5rem", display: "flex", justifyContent: "space-around", fontSize: "1.1rem", fontWeight: "600" }}>
+                    <div style={{ color: "var(--text-main)" }}>Premium: <span className="text-gradient">₹{getPremium(coverage)}</span>/wk</div>
+                    <div className="text-success">Max Coverage: ₹{getMaxPayout(coverage)}</div>
+                  </div>
                 </div>
 
                 <div className="flex-center" style={{ gap: "1rem", marginTop: "2rem" }}>
@@ -137,8 +148,9 @@ export default function MyPlan({ coverage, setCoverage, currentPlan, activatePla
               <span style={{ fontWeight: coverage === 70 ? "bold" : "normal", color: coverage === 70 ? "var(--text-main)" : "" }}>70%</span>
               <span style={{ fontWeight: coverage === 90 ? "bold" : "normal", color: coverage === 90 ? "var(--text-main)" : "" }}>90%</span>
             </div>
-            <div style={{ marginTop: "1rem", textAlign: "center", fontSize: "1.2rem", fontWeight: "600", color: "var(--accent-primary)" }}>
-              Premium: ₹{getPremium(coverage)}
+            <div style={{ marginTop: "1.5rem", display: "flex", justifyContent: "space-around", fontSize: "1.1rem", fontWeight: "600" }}>
+              <div style={{ color: "var(--text-main)" }}>Premium: <span className="text-gradient">₹{getPremium(coverage)}</span>/wk</div>
+              <div className="text-success">Max Coverage: ₹{getMaxPayout(coverage)}</div>
             </div>
           </div>
 

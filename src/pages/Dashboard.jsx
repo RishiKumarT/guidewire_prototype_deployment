@@ -43,9 +43,15 @@ export default function Dashboard({ coverage, currentPlan, previousPlan, activat
   return (
     <div>
       <div className="hero-card glass-panel" style={{ borderRadius: "20px" }}>
-        <h2 style={{ fontSize: "2rem", display: "flex", alignItems: "center", gap: "10px" }}>
-          You are Protected <ShieldCheck className="text-success" size={32} />
-        </h2>
+        {currentPlan ? (
+          <h2 className="text-success" style={{ fontSize: "2rem", display: "flex", alignItems: "center", gap: "10px" }}>
+            You are Protected <ShieldCheck size={32} />
+          </h2>
+        ) : (
+          <h2 className="text-danger" style={{ fontSize: "2rem", display: "flex", alignItems: "center", gap: "10px" }}>
+            You are NOT Protected <AlertTriangle size={32} />
+          </h2>
+        )}
         
         <div className="hero-stats">
           <div className="hero-stat-item">
